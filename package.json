@@ -1,0 +1,203 @@
+{
+  "name": "force-explorer",
+  "displayName": "Force Explorer",
+  "description": "Explore Salesforce org schema, metadata, data, and tooling from inside VS Code",
+  "version": "0.1.0",
+  "publisher": "force-explorer",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "resources/salesforce.svg",
+  "activationEvents": [
+    "onView:forceExplorer.schema",
+    "onView:forceExplorer.metadata",
+    "onView:forceExplorer.data",
+    "onView:forceExplorer.tooling"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "force-explorer",
+          "title": "Force Explorer",
+          "icon": "resources/salesforce.svg"
+        }
+      ]
+    },
+    "views": {
+      "force-explorer": [
+        {
+          "id": "forceExplorer.schema",
+          "name": "Schema",
+          "contextualTitle": "Force Explorer — Schema"
+        },
+        {
+          "id": "forceExplorer.metadata",
+          "name": "Metadata",
+          "contextualTitle": "Force Explorer — Metadata"
+        },
+        {
+          "id": "forceExplorer.data",
+          "name": "Data",
+          "contextualTitle": "Force Explorer — Data"
+        },
+        {
+          "id": "forceExplorer.tooling",
+          "name": "Tooling",
+          "contextualTitle": "Force Explorer — Tooling"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "forceExplorer.setActiveOrg",
+        "title": "Force Explorer: Set Active Org"
+      },
+      {
+        "command": "forceExplorer.refreshSchema",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "forceExplorer.refreshMetadata",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "forceExplorer.refreshData",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "forceExplorer.refreshTooling",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "forceExplorer.runSoqlQuery",
+        "title": "Force Explorer: Run SOQL Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "forceExplorer.runToolingQuery",
+        "title": "Force Explorer: Run Tooling Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "forceExplorer.retrieveMetadata",
+        "title": "Force Explorer: Retrieve Metadata Component"
+      },
+      {
+        "command": "forceExplorer.copyApiName",
+        "title": "Copy API Name"
+      },
+      {
+        "command": "forceExplorer.openInSalesforce",
+        "title": "Open in Salesforce"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "forceExplorer.refreshSchema",
+          "when": "view == forceExplorer.schema",
+          "group": "navigation"
+        },
+        {
+          "command": "forceExplorer.refreshMetadata",
+          "when": "view == forceExplorer.metadata",
+          "group": "navigation"
+        },
+        {
+          "command": "forceExplorer.runSoqlQuery",
+          "when": "view == forceExplorer.data",
+          "group": "navigation"
+        },
+        {
+          "command": "forceExplorer.refreshData",
+          "when": "view == forceExplorer.data",
+          "group": "navigation"
+        },
+        {
+          "command": "forceExplorer.runToolingQuery",
+          "when": "view == forceExplorer.tooling",
+          "group": "navigation"
+        },
+        {
+          "command": "forceExplorer.refreshTooling",
+          "when": "view == forceExplorer.tooling",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "forceExplorer.copyApiName",
+          "when": "viewItem =~ /sobject|field/",
+          "group": "inline"
+        },
+        {
+          "command": "forceExplorer.retrieveMetadata",
+          "when": "viewItem == metadataComponent",
+          "group": "inline"
+        },
+        {
+          "command": "forceExplorer.openInSalesforce",
+          "when": "viewItem == org"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Force Explorer",
+      "properties": {
+        "forceExplorer.defaultOrg": {
+          "type": "string",
+          "description": "Default org alias to use when opening VS Code"
+        },
+        "forceExplorer.schemaCacheTtlSeconds": {
+          "type": "number",
+          "default": 300,
+          "description": "How long to cache SObject describe results (seconds)"
+        },
+        "forceExplorer.metadataCacheTtlSeconds": {
+          "type": "number",
+          "default": 120,
+          "description": "How long to cache metadata component lists (seconds)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^8.28.0",
+    "@typescript-eslint/parser": "^8.28.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "eslint": "^9.23.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.8.2",
+    "webpack": "^5.99.5",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "cross-spawn": "^7.0.6"
+  }
+}
