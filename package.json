@@ -15,7 +15,8 @@
     "onView:forceExplorer.schema",
     "onView:forceExplorer.metadata",
     "onView:forceExplorer.data",
-    "onView:forceExplorer.tooling"
+    "onView:forceExplorer.tooling",
+    "onLanguage:soql"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -150,6 +151,20 @@
         }
       ]
     },
+    "languages": [
+      {
+        "id": "soql",
+        "aliases": ["SOQL", "soql"],
+        "extensions": [".soql"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "soql",
+        "scopeName": "source.soql",
+        "path": "./syntaxes/soql.tmLanguage.json"
+      }
+    ],
     "configuration": {
       "title": "Force Explorer",
       "properties": {
