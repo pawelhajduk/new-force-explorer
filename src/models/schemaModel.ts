@@ -9,6 +9,9 @@ export interface SObjectDescribeResult {
   keyPrefix?: string;
   custom: boolean;
   queryable: boolean;
+  createable: boolean;
+  updateable: boolean;
+  deletable: boolean;
   fields: FieldDescribe[];
   childRelationships: ChildRelationship[];
 }
