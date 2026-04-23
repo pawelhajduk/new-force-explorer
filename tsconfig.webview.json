@@ -7,5 +7,6 @@
     "outDir": "out/webview",
     "declaration": false
   },
-  "include": ["src/webview/**/*"]
+  "include": ["src/webview/**/*"],
+  "exclude": ["node_modules", ".vscode-test"]
 }
