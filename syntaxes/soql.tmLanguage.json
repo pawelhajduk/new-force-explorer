@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "source.soql",
+  "name": "SOQL",
+  "fileTypes": ["soql"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#keywords" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.soql",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.soql",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "keywords": {
+      "name": "keyword.control.soql",
+      "match": "(?i)\\b(SELECT|FROM|WHERE|LIMIT|OFFSET|HAVING|WITH|AND|OR|NOT|IN|LIKE|NULL|TRUE|FALSE|ASC|DESC|COUNT|SUM|AVG|MAX|MIN|COUNT_DISTINCT|TYPEOF|END|WHEN|THEN|ELSE|ORDER\\s+BY|GROUP\\s+BY|NULLS\\s+FIRST|NULLS\\s+LAST|USING\\s+SCOPE|FOR\\s+VIEW|FOR\\s+REFERENCE|FOR\\s+UPDATE)\\b"
+    },
+    "strings": {
+      "name": "string.quoted.single.soql",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.soql",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.soql",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.soql",
+      "match": "=|!=|<>|<=|>=|<|>|:"
+    }
+  }
+}
