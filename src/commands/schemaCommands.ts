@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { BrowserNode } from '../models/treeNodes';
 import { FieldDescribe } from '../models/schemaModel';
 import { SchemaProvider } from '../providers/schemaProvider';
+import { SObjectInspectorPanel } from '../panels/sObjectInspectorPanel';
 
 export function registerSchemaCommands(
   context: vscode.ExtensionContext,
@@ -25,5 +26,22 @@ export function registerSchemaCommands(
       await vscode.env.clipboard.writeText(apiName);
       vscode.window.showInformationMessage(`Copied: ${apiName}`);
     })
+  );
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand(
+      'forceExplorer.openObjectInspector',
+      async ({ org, name }: { org: string; name: string }) => {
+        const panel = SObjectInspectorPanel.open(context);
+        const describe = await schemaProvider.describeSObject(org, name);
+        if (!describe) {
+          vscode.window.showErrorMessage(
+            `Force Explorer: Failed to describe ${name}. Check the Output panel for details.`
+          );
+          return;
+        }
+        panel.setData(name, describe);
+      }
+    )
   );
 }

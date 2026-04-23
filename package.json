@@ -16,7 +16,8 @@
     "onView:forceExplorer.metadata",
     "onView:forceExplorer.data",
     "onView:forceExplorer.tooling",
-    "onLanguage:soql"
+    "onLanguage:soql",
+    "onCommand:forceExplorer.openObjectInspector"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -99,6 +100,10 @@
       {
         "command": "forceExplorer.openInSalesforce",
         "title": "Open in Salesforce"
+      },
+      {
+        "command": "forceExplorer.openObjectInspector",
+        "title": "Force Explorer: Open Object Inspector"
       }
     ],
     "menus": {

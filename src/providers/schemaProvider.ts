@@ -80,7 +80,12 @@ export class SchemaProvider implements vscode.TreeDataProvider<BrowserNode> {
     }
 
     return names.map((name) => {
-      const node = new BrowserNode(name, 'sobject', vscode.TreeItemCollapsibleState.Collapsed, { org, name });
+      const node = new BrowserNode(name, 'sobject', vscode.TreeItemCollapsibleState.None, { org, name });
+      node.command = {
+        command: 'forceExplorer.openObjectInspector',
+        title: 'Open Object Inspector',
+        arguments: [{ org, name }]
+      };
       node.iconPath = new vscode.ThemeIcon('symbol-class');
       node.description = name.endsWith('__c') ? 'custom' : undefined;
       return node;
@@ -146,7 +151,8 @@ export class SchemaProvider implements vscode.TreeDataProvider<BrowserNode> {
       });
   }
 
-  private async describeSObject(org: string, name: string): Promise<SObjectDescribeResult | undefined> {
+  public async describeSObject(org: string, name: string): Promise<SObjectDescribeResult | undefined> {
+    // TODO: move to schemaService in Phase 3
     const cacheKey = `schema:${org}:describe:${name}`;
     const cached = cacheService.get<SObjectDescribeResult>(cacheKey);
     if (cached) {
