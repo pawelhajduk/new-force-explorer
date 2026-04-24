@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { SfCommandBuilder } from '../cli/commandBuilder';
 import { executeSfCommand } from '../cli/commandExecutor';
-import { SObjectDescribeResult, SObjectListResult } from '../models/schemaModel';
+import { SObjectDescribeResult } from '../models/schemaModel';
 import { BrowserNode, NodeKind, errorNode, loadingNode, noOrgNode } from '../models/treeNodes';
 import { orgService } from '../org/orgService';
 import { cacheService } from '../services/cacheService';
@@ -70,8 +70,8 @@ export class SchemaProvider implements vscode.TreeDataProvider<BrowserNode> {
           .withJson()
           .build();
         channelService.log(`Fetching SObject list for ${org}`);
-        const result = await executeSfCommand<SObjectListResult>(args);
-        names = result.sobjects.sort((a, b) => a.localeCompare(b));
+        const result = await executeSfCommand<string[]>(args);
+        names = result.sort((a, b) => a.localeCompare(b));
         cacheService.set(cacheKey, names, schemaCacheTtlMs());
       } catch (err) {
         channelService.logError('Failed to fetch SObject list', err);
